@@ -4,6 +4,9 @@ const userSchema = mongoose.Schema({
     email: {
         type: String,
         required: true,
+        unique: true,       // MongoDB index: blocks duplicate accounts even if two requests arrive together
+        lowercase: true,
+        trim: true,
     },
     password: {
         type: String,
