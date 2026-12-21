@@ -42,7 +42,11 @@
     justify-content: space-between;
     gap: 10px;
 }
-.account button {
+.account button, .account .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
     width: 100px;
     height: 40px;
     font-size: 16px;
@@ -54,9 +58,17 @@
     border: none;
     cursor: pointer;
 }
-.account button:hover{
+.account button:hover, .account .btn:hover{
     background: rgb(39, 181, 48);
     color: white;
 }
 
 
+
+/* NavLink adds .active to the link of the current page */
+.header-navbar a.active{
+    background: black;
+    color: white;
+    border-radius: 6px;
+    padding: 5px;
+}

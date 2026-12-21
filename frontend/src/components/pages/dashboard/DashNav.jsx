@@ -1,47 +1,37 @@
 import React from 'react'
 import '../navbar/Navbar.css';
-import { Link } from 'react-router-dom';
-const DashNav = () => {
+import { Link, NavLink, useNavigate } from 'react-router-dom';
+import axios from 'axios';
 
-  const dashActive = {
-    background : 'black',
-    color : 'white',
-    borderRadius : "6px",
-    padding : '5px',
-    fontSize : '18px',
-  }
+const DashNav = () => {
+  const navigate = useNavigate();
+
+  // tell the backend, then leave the dashboard (the old version was only a link to "/")
+  const handleLogout = async () => {
+    try {
+      await axios.post("/logout");
+    } catch (err) {
+      console.log("logout failed:", err.message);   // leave the dashboard anyway
+    }
+    navigate("/");
+  };
 
   return (
-    <>
     <header id="header-container">
-        <h2><Link to="" class="logo">Harvest Tech</Link></h2>
+      <h2><Link to="/dashboard" className="logo">Harvest Tech</Link></h2>
 
-        <nav class="header-navbar">
-            <ul>
-          <li>
-         <Link style={dashActive} to=''>Dashboard</Link>
-          </li>
-          <li>
-          <Link to='/about'>About</Link>
-          </li>
-          <li>
-          <Link to='/service'>Our Service</Link>
-          </li>
-          <li>
-          <Link to='/contact'>Contact Us</Link>
-          </li>
-            </ul>
-        </nav>
-        <div class="account">
-           <Link to='/' class="btn">
-           <button> 
-            Logout
-            </button>
-           </Link>
-           
-            </div>
+      <nav className="header-navbar">
+        <ul>
+          <li><NavLink to='/dashboard' end>Dashboard</NavLink></li>
+          <li><NavLink to='/about'>About</NavLink></li>
+          <li><NavLink to='/service'>Our Service</NavLink></li>
+          <li><NavLink to='/contact'>Contact Us</NavLink></li>
+        </ul>
+      </nav>
+      <div className="account">
+        <button type="button" onClick={handleLogout}>Logout</button>
+      </div>
     </header>
-    </>
   )
 }
 
