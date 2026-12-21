@@ -1,23 +1,24 @@
-import React, {useState} from 'react';
+import React, { useState } from 'react';
 import './Accordians.css';
 import { FaMinus, FaPlus } from 'react-icons/fa';
 
-const Answers = ({ question, answer }) => {
+const Answers = ({ id, question, answer }) => {
     const [show, setShow] = useState(false);
     return (
-        <>
-           <div className='main-div'>
-          <button  className ='questions-btn' onClick={() => setShow(!show)}>
-               <h3>{question}</h3>
-                <p onClick={() => setShow(!show)}> { show? <FaMinus />: <FaPlus/> } </p>
-                </button>
-                <div className="answer">
-                { show &&  <p>{answer}</p>}
-                </div>
-           
-          </div>
-         
-        </>
+        <div className='main-div'>
+            {/* one click handler only: a second onClick inside the button made the click toggle twice */}
+            <button
+                className='questions-btn'
+                aria-expanded={show}
+                aria-controls={`answer-${id}`}
+                onClick={() => setShow(prev => !prev)}>
+                <span>{question}</span>
+                {show ? <FaMinus /> : <FaPlus />}
+            </button>
+            <div className="answer" id={`answer-${id}`}>
+                {show && <p>{answer}</p>}
+            </div>
+        </div>
     )
 }
 
