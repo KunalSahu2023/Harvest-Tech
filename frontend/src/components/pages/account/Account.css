@@ -21,7 +21,24 @@
     border: none;
     border-radius: 6px;
     cursor: pointer;
+    /* .back is now a link (a button inside a link is invalid HTML), so it needs button-like styles */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    background-color: #efefef;
+    color: black;
+    text-decoration: none;
 }
+.form-error, .form-success {
+    margin: 8px 20px;
+    padding: 8px 12px;
+    border-radius: 6px;
+    font-size: 16px;
+    text-align: center;
+}
+.form-error { background-color: #fde2e1; color: #b3261e; }
+.form-success { background-color: #e2f5ec; color: #2e6b3a; }
 .reg-box{
     width: 370px;
     height: 55%;

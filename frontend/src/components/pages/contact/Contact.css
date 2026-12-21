@@ -85,7 +85,7 @@
 .contact-form form p{
     margin: 2px 5px;
 }
-.contact-form  form label, input{
+.contact-form  form label, .contact-form form input{
     width: 180%;
     height: 25px;
     padding: 10px;
@@ -177,7 +177,7 @@
         top: 10%;
         left: 5%;
     }
-    .contact-form  form label, input{
+    .contact-form  form label, .contact-form form input{
         width: 220%;
         height: 50px;
         border-radius: 5px;

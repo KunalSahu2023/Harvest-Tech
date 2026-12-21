@@ -19,17 +19,30 @@ app.use(
 );
 
 //Create a new User
-app.post("/register", (req, res) => {
+app.post("/register", async (req, res) => {
+    const { name, email, password } = req.body;
+
+    if (!name || !email || !password) {
+        return res.status(400).json({ message: "Name, email and password are required." });
+    }
+    if (password.length < 6) {
+        return res.status(400).json({ message: "Password must be at least 6 characters." });
+    }
+
     try {
-        const newUser = {
-            email: req.body.email,
-            password: md5(req.body.password),
-            name: req.body.name,
-        };
+        const existing = await User.findOne({ email: email.toLowerCase() });
+        if (existing) {
+            return res.status(409).json({ message: "An account with this email already exists." });
+        }
 
-        User.create(newUser);
+        // await: without it the reply was sent before the save finished, so failures still returned 201
+        await User.create({
+            email: email.toLowerCase(),
+            password: md5(password),
+            name,
+        });
 
-        return res.status(201).json({ message: "User registered successfully", name: newUser.name });
+        return res.status(201).json({ message: "User registered successfully", name });
     } catch (error) {
         console.log(error.message);
         res.status(500).json({ message: "Unable to register. Try again." });
@@ -40,8 +53,12 @@ app.post("/register", (req, res) => {
 app.post("/login", async (req, res) => {
     const { email, password } = req.body;
 
+    if (!email || !password) {
+        return res.status(400).json({ message: "Email and password are required." });
+    }
+
     try {
-        const foundUser = await User.findOne({ email });
+        const foundUser = await User.findOne({ email: email.toLowerCase() });
 
         if (!foundUser) {
             return res.status(404).json({ message: 'User not found.' });

@@ -30,6 +30,22 @@
     cursor: pointer;
     border-bottom: 2px solid rgba(234, 228, 228, 0.2);
 }
+button.dash-menu{
+    width: 100%;
+    background: none;
+    border: none;
+    border-bottom: 2px solid rgba(234, 228, 228, 0.2);
+    font-family: inherit;
+    text-align: left;
+}
+button.dash-menu:hover:not(:disabled), .dash-menu-active{
+    background-color: black;
+    border-radius: 7px;
+}
+button.dash-menu:disabled{
+    opacity: 0.5;
+    cursor: not-allowed;
+}
 .dash-menu a:hover{
     border-radius: 5px;
     color: white;

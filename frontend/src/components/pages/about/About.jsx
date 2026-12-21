@@ -1,17 +1,16 @@
 import React from 'react';
 import './About.css';
-import Nav from '../navbar/Nav';
+import Navbar from '../navbar/Navbar';
 import Footer from '../footer/Footer';
 import about from '../../../assets/about-2.jpg';
 import kunal from '../../../assets/member-1.jpeg';
 import naman from '../../../assets/member-2.jpeg';
 import guide from '../../../assets/guide.jpeg';
-import { Link } from 'react-router-dom';
-import { FaGithub, FaInstagram, FaLinkedin, FaLinkedinIn } from 'react-icons/fa';
+import { FaGithub, FaInstagram, FaLinkedin } from 'react-icons/fa';
 const About = () => {
   return (
     <>
-    <Nav />
+    <Navbar />
         <div id="about-container">
        <div className="about-box">
        <h2>About Us</h2>
@@ -53,9 +52,9 @@ const About = () => {
                <h4>Kunal Sahu</h4>
                <p>Front End Developer</p>
                <div className="team-social">
-               <Link to="https://www.instagram.com/its_a_simple_boy/"><FaInstagram className='fa insta' /></Link>
-                <Link to="https://github.com/KunalSahu2023"><FaGithub className='fa github' /></Link>
-                <Link to="https://www.linkedin.com/in/kunal-sahu-56990122b/"><FaLinkedin className='fa linked' /></Link>
+               <a href="https://www.instagram.com/its_a_simple_boy/" target="_blank" rel="noreferrer"><FaInstagram className='fa insta' /></a>
+                <a href="https://github.com/KunalSahu2023" target="_blank" rel="noreferrer"><FaGithub className='fa github' /></a>
+                <a href="https://www.linkedin.com/in/kunal-sahu-56990122b/" target="_blank" rel="noreferrer"><FaLinkedin className='fa linked' /></a>
                </div>
            </div>
           
@@ -64,9 +63,8 @@ const About = () => {
                    <h4>Naman Jha</h4>
                    <p>Back End Developer</p>
                    <div className="team-social">
-                   <Link to=""><FaInstagram className='fa insta' /></Link>
-                <Link to="https://github.com/virtuallynaman"><FaGithub className='fa github' /></Link>
-                <Link to="https://www.linkedin.com/in/namanjha/"><FaLinkedin className='fa linked' /></Link>
+                <a href="https://github.com/virtuallynaman" target="_blank" rel="noreferrer"><FaGithub className='fa github' /></a>
+                <a href="https://www.linkedin.com/in/namanjha/" target="_blank" rel="noreferrer"><FaLinkedin className='fa linked' /></a>
                    </div>
                </div>
               
@@ -75,9 +73,7 @@ const About = () => {
                    <h4>Er.Yashwant Dev</h4>
                    <p>Project Guide</p>
                    <div className="team-social">
-                   <Link to="https://www.instagram.com/_an___engineer/"><FaInstagram className='fa insta' /></Link>
-                <Link to=""><FaGithub className='fa github' /></Link>
-                <Link to=""><FaLinkedin className='fa linked' /></Link>
+                   <a href="https://www.instagram.com/_an___engineer/" target="_blank" rel="noreferrer"><FaInstagram className='fa insta' /></a>
                    </div>
                    </div>
             

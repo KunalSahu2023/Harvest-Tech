@@ -1,12 +1,12 @@
 import React from 'react';
 import './Footer.css';
 import { Link } from 'react-router-dom';
-import { FaFacebook, FaGithub, FaInstagram, FaYoutube } from 'react-icons/fa';
+import { FaGithub, FaInstagram } from 'react-icons/fa';
 const Footer = () => {
     return (
         <>
             <div id="footer-container">
-                <div class="footer-navbar">
+                <div className="footer-navbar">
                     <ul>
                         <li><Link to="/">Home</Link></li>
                         <li><Link to="/about">About</Link></li>
@@ -14,16 +14,14 @@ const Footer = () => {
                         <li><Link to="/contact">Contact Us</Link></li>
                     </ul>
                 </div>
-                <div class="footer-social-link">
-                    <Link to="https://www.instagram.com/harvesttech_24/"><FaInstagram className='insta' /></Link>
-                    <Link to="https://github.com/KunalSahu2023/ReactProject2024"><FaGithub className='github' /></Link>
-                    <Link to="#"><FaFacebook className='fb' /></Link>
-                    <Link to="#"><FaYoutube className='yt' /></Link>
+                <div className="footer-social-link">
+                    <a href="https://www.instagram.com/harvesttech_24/" target="_blank" rel="noreferrer"><FaInstagram className='insta' /></a>
+                    <a href="https://github.com/KunalSahu2023/Harvest-Tech" target="_blank" rel="noreferrer"><FaGithub className='github' /></a>
                 </div>
-                <div class="copyright">
+                <div className="copyright">
                     <p> © 2024 Harvest Tech </p>
                 </div>
-                <p class="name">Designed & implemented by Kunal Sahu & Naman Jha .</p>
+                <p className="name">Designed & implemented by Kunal Sahu & Naman Jha .</p>
             </div>
         </>
     )

@@ -1,9 +1,12 @@
 import React from 'react'
 import './Services.css';
+import Navbar from '../navbar/Navbar';
+import Footer from '../footer/Footer';
 
 const Scheme = () => {
   return (
    <>
+    <Navbar />
     <h2 className='scheme-heading'>Government Scheme & Subsidiaries</h2>
 
    <div className='scheme-container'>
@@ -84,6 +87,7 @@ const Scheme = () => {
 
    </div>
    </div>
+   <Footer />
    </>
   )
 }

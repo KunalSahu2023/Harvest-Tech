@@ -13,6 +13,7 @@ import Profile from './components/pages/dashboard/Profile';
 import Event from './components/pages/dashboard/Event';
 import Login from './components/pages/account/Login';
 import Register from './components/pages/account/Register';
+import NotFound from './components/pages/notfound/NotFound';
 
 const router = createBrowserRouter(
   createRoutesFromElements(
@@ -21,7 +22,7 @@ const router = createBrowserRouter(
       <Route path='about' element={<About />} />
       <Route path='/register' element={<Register />} />
       <Route path='/login' element={<Login />} />
-      <Route path='govt scheme' element={<Scheme />} />
+      <Route path='govt-scheme' element={<Scheme />} />
       <Route path='service' element={<Service />} />
       <Route path='contact' element={<Contact />} />
 
@@ -30,6 +31,8 @@ const router = createBrowserRouter(
       <Route path='/dashboard/weather' element={<Weather/>} />
       <Route path='/dashboard/profile' element={<Profile />} />
       <Route path='/dashboard/event' element={<Event />} />
+      {/* any unknown URL shows a 404 page instead of a blank screen */}
+      <Route path='*' element={<NotFound />} />
       </>
   )
 )

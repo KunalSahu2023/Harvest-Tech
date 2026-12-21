@@ -1,14 +1,14 @@
 import React from 'react';
 import './Services.css';
 import { Link } from 'react-router-dom';
-import Nav from '../navbar/Nav';
+import Navbar from '../navbar/Navbar';
 import Footer from '../footer/Footer';
 import { FaChalkboard, FaCloud, FaGlobe, FaRupeeSign, FaStore, FaWallet } from 'react-icons/fa';
 
 const Service = () => {
   return (
     <>
-    <Nav />
+    <Navbar />
 <div id="service-container" className='font'>
     <h2>Our Services</h2>
 <div className="service-box">
@@ -25,7 +25,7 @@ const Service = () => {
         </Link>
     </div>
    <div className="card">
-        <Link to ='/govt scheme'>
+        <Link to='/govt-scheme'>
         <FaRupeeSign className='fa' />
         <h3>Government Scheme & Subsidiaries
         </h3>
