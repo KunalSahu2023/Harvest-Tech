@@ -7,10 +7,9 @@ It was built in 2024 as a college MERN project (MongoDB, Express.js, React, Node
 > **This repository is kept as the "before" version.** It only receives bug fixes. The improved version
 > (Vite + React + TypeScript, live weather API, proper auth, tests) is built in a new repository.
 
-| Tag | What it is |
-|---|---|
 | `college-v1` | The original code, exactly as submitted in college |
 | `v1.1` | The same app with bugs and bad code fixed (see the list below) |
+| `v1.2` | Responsive on phones and tablets; runs with a local MongoDB (the college Atlas cluster was deleted) |
 
 ## Features
 
@@ -54,24 +53,24 @@ Harvest-Tech/
 
 ## Run it locally
 
-**Needs:** Node.js 18 or newer, and a MongoDB Atlas user for the `harvesttech` cluster (or change `backend/config.js`).
+**Needs:** Node.js 20 or newer, and MongoDB: Docker (easiest) or a free MongoDB Atlas cluster.
 
-1. Backend: create `backend/.env` (it is git-ignored):
+1. Start MongoDB with Docker (once; after a restart use `docker start harvest-mongo`):
+   ```bash
+   docker run -d --name harvest-mongo -p 27017:27017 -v harvest-mongo-data:/data/db mongo:7
    ```
-   MONGOUSER=your-atlas-user
-   MONGOPASSWORD=your-atlas-password
-   ```
-   then
+2. Backend:
    ```bash
    cd backend
-   npm install
-   npm run dev          # http://localhost:5000
+   cp .env.example .env     # edit MONGODB_URI here if you use Atlas
+   npm ci
+   npm run dev              # http://localhost:5000
    ```
-2. Frontend, in a second terminal:
+3. Frontend, in a second terminal:
    ```bash
    cd frontend
-   npm install
-   npm start            # http://localhost:3000 (API calls are proxied to :5000)
+   npm ci
+   npm start                # http://localhost:3000 (API calls are proxied to :5000)
    ```
 
 ## API
@@ -97,8 +96,15 @@ Harvest-Tech/
 - A global `input` CSS rule from the Contact page no longer changes inputs on other pages
 - Unused files and packages removed
 
-## Team
+## What changed in v1.2
 
+- Responsive layout for tablets and phones (`frontend/src/responsive.css`), no sideways scrolling on any page
+- Contact page rewritten without absolute positioning, so the form fits its card on every screen
+- The backend reads `MONGODB_URI` from `backend/.env` (default: local MongoDB); `.env.example` added
+- The server stops with a clear message when MongoDB is unreachable, instead of never starting
+- `npm run dev` uses Node's built-in `--watch` (nodemon was never installed)
+
+## Team
 - **Kunal Sahu:** frontend · [GitHub](https://github.com/KunalSahu2023)
 - **Naman Jha:** backend · [GitHub](https://github.com/virtuallynaman)
 - **Er. Yashwant Dev:** project guide
