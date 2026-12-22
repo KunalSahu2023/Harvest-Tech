@@ -87,14 +87,18 @@ app.post("/logout", (req, res) => {
     }
 });
 
+// Connect first, then start the server. If the database is unreachable, say so clearly and stop
+// (before, the error was printed but the server never started, so the frontend only saw "Server not reachable").
 mongoose
-    .connect(mongoDBURL)
+    .connect(mongoDBURL, { serverSelectionTimeoutMS: 5000 })
     .then(() => {
-        console.log('App connected to database');
+        console.log(`App connected to database: ${mongoDBURL.replace(/\/\/.*@/, "//<user>:<password>@")}`);
         app.listen(PORT, () => {
             console.log(`Server is running on port: ${PORT}`);
         });
     })
     .catch((error) => {
-        console.log(error);
+        console.error("Could not connect to MongoDB:", error.message);
+        console.error("Check MONGODB_URI in backend/.env and that MongoDB is running (see README: Run it locally).");
+        process.exit(1);
     });
