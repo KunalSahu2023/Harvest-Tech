@@ -1,0 +1,197 @@
+/* responsive.css - makes the college layout work on tablets and phones.
+   Imported LAST in index.js, so these rules win over the page CSS files.
+   Breakpoints: 1024px (small laptop), 900px (tablet portrait), 768px (big phone), 480px (phone). */
+
+/* ---------- base (all screens) ---------- */
+*, *::before, *::after {
+    box-sizing: border-box;          /* width now includes padding + border: no more accidental overflow */
+}
+body {
+    margin: 0;
+}
+img, video {
+    max-width: 100%;
+}
+
+#footer-container {
+    margin: 0;                        /* width:100% + margin made the page wider than the screen */
+}
+#service-container {
+    margin: 0;
+    padding: 20px;
+}
+#weather-container-bottom .date-box {
+    width: auto;                      /* was width:100% + margin-left:20px = 20px too wide */
+}
+
+/* login / register cards grow with their content (error messages) and never get wider than the screen */
+.reg-box, .login-box {
+    height: auto;
+    max-width: 92vw;
+    padding-bottom: 24px;
+}
+
+/* the profile form is its own page (/dashboard/profile), not a popup */
+#profile-container {
+    position: static;
+    width: min(480px, 92vw);
+    height: auto;
+    margin: 24px auto;
+    float: none;
+}
+
+/* ---------- small laptops and tablets in landscape ---------- */
+@media (max-width: 1024px) {
+    .header-navbar ul li { margin-left: 14px; }
+    .header-navbar ul li a { font-size: 17px; }
+    #header-container .logo { font-size: 28px; }
+
+    .content-box { left: 10%; right: 10%; }
+    .content-box h1 { font-size: 60px; }
+
+    #Questions { width: 80%; }
+
+    .cards-box .card { width: 30%; }
+}
+
+/* ---------- tablets in portrait ---------- */
+@media (max-width: 900px) {
+    /* header: logo, links and buttons wrap onto rows instead of running off the screen */
+    #header-container {
+        flex-wrap: wrap;
+        justify-content: center;
+        height: auto;
+        gap: 8px 16px;
+        padding: 10px 12px;
+    }
+    .header-navbar ul {
+        flex-wrap: wrap;
+        justify-content: center;
+        margin: 0;
+        padding: 0;
+    }
+    .header-navbar ul li { margin: 0 6px; }
+
+    /* about */
+    #about-container #img-content { flex-direction: column; gap: 20px; }
+    #about-container #img-content img { width: 100%; height: 320px; object-fit: cover; }
+    .goal-content-box { width: 100%; height: auto; padding: 10px 0 20px; }
+    #our-team-container .cards-box { flex-wrap: wrap; }
+    .cards-box .card { width: 260px; height: auto; padding-bottom: 10px; }
+
+    /* services */
+    .service-box { flex-wrap: wrap; }
+    .service-box .card { width: 45%; height: 180px; }
+
+    /* dashboard: sidebar becomes a scrollable row of tabs on top */
+    #dashboard-container {
+        flex-direction: column;
+        align-items: stretch;
+        margin: 0;
+    }
+    .dashboard-sidebar {
+        width: 100%;
+        height: auto;
+        flex-direction: row;
+        overflow-x: auto;
+        padding: 6px;
+        gap: 6px;
+    }
+    button.dash-menu {
+        width: auto;
+        flex: 0 0 auto;
+        font-size: 16px;
+        white-space: nowrap;
+        margin: 0;
+        padding: 8px 12px;
+        border-bottom: none;
+    }
+    .dashboard-flex {
+        width: 100%;
+        height: auto;
+        margin: 10px 0;
+        border: none;
+    }
+
+    /* weather + blog panels were absolutely positioned inside a 100vh box: let them flow */
+    #weather, .content-area {
+        position: static;
+        width: 100%;
+        height: auto;
+    }
+    #weather-container {
+        flex-wrap: wrap;
+        gap: 12px;
+        padding: 12px;
+    }
+    .container-1, .container-3 { width: 45%; height: auto; padding-bottom: 12px; }
+    .container-2 { width: 100%; height: auto; order: 3; flex-wrap: wrap; gap: 10px; }
+    .box-1 { width: 100%; flex-direction: row; flex-wrap: wrap; justify-content: center; }
+    .box-1 .box-01 { width: 30%; min-width: 140px; }
+    #weather-container-bottom .date-box { overflow-x: auto; margin-left: 0; padding: 0 10px; }
+    #weather-container-bottom .date-box .date-box-1 { flex: 0 0 110px; }
+    #weather-container-bottom .date-boxx { flex-wrap: wrap; gap: 8px; }
+    #weather-container-bottom .date-boxx .boxs { width: 45%; }
+
+    .flex { flex-wrap: wrap; gap: 12px; }
+    .flex-3 { width: 100%; height: auto; }
+}
+
+/* ---------- tablets and big phones ---------- */
+@media (max-width: 768px) {
+    /* hero: video fills the screen height, text is centred on top of it */
+    #home-container { height: auto; position: relative; }
+    #home-container video { height: 70vh; object-fit: cover; }
+    .content-box {
+        position: absolute;
+        top: 30%;
+        left: 0;
+        right: 0;
+        height: auto;
+        padding: 0 16px;
+        line-height: 1.15;
+    }
+    .content-box h1 { font-size: 44px; }
+    .content-box p { font-size: 20px; }
+
+    /* FAQ */
+    #Questions { width: 92%; margin-top: 50px; }
+    #Questions h2 { font-size: 22px; letter-spacing: 2px; }
+    .questions-btn { font-size: 16px; height: auto; margin: 0; padding: 8px 0; }
+    .answer p { font-size: 15px; margin: 0; }
+
+    /* footer */
+    .footer-navbar ul { flex-wrap: wrap; gap: 16px 28px; padding: 0 10px; }
+    .footer-navbar ul li a { font-size: 18px; }
+
+    /* page titles with very wide letter-spacing */
+    #about-container h2, #our-team-container h2, #service-container h2, #contact-container h2 {
+        font-size: 22px;
+        letter-spacing: 5px;
+    }
+
+    /* government schemes: two columns become one */
+    .scheme-container { flex-direction: column; }
+    .govt-flex { width: 94%; }
+    .scheme-heading { font-size: 20px; letter-spacing: 3px; padding: 0 10px; }
+}
+
+/* ---------- phones ---------- */
+@media (max-width: 480px) {
+    #header-container .logo { font-size: 22px; }
+    .header-navbar ul li a { font-size: 14px; }
+    .account button, .account .btn { width: 84px; height: 34px; font-size: 14px; }
+
+    .content-box h1 { font-size: 34px; }
+    .content-box p { font-size: 17px; }
+
+    .service-box .card { width: 100%; height: 150px; }
+    .service-box .card .fa { margin-top: 20px; font-size: 40px; }
+
+    .container-1, .container-3 { width: 100%; }
+    .box-1 .box-01 { width: 45%; min-width: 0; }
+    #weather-container-bottom .date-boxx .boxs { width: 100%; }
+
+    .msg { margin-top: 30px; font-size: 21px; }
+    .back { width: 84px; height: 36px; font-size: 16px; }
+}
