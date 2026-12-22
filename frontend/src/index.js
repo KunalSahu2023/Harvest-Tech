@@ -14,6 +14,7 @@ import Event from './components/pages/dashboard/Event';
 import Login from './components/pages/account/Login';
 import Register from './components/pages/account/Register';
 import NotFound from './components/pages/notfound/NotFound';
+import './responsive.css'; // last CSS import: tablet + phone layouts win over the page CSS
 
 const router = createBrowserRouter(
   createRoutesFromElements(
